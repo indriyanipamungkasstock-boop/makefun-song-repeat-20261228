@@ -22,6 +22,8 @@ def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(line)
+    with open("/output/entry.txt", encoding="utf-8") as f:
+        assert f.read() == line, "written entry does not match"
     print(f"Wrote {len(line)} characters to /output/entry.txt")
     print(line)
 
